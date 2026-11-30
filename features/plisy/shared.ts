@@ -515,7 +515,8 @@ export type ConfiguratorInitialValues = {
 export const PLISY_WIDTH_MIN_MM = 200;
 export const PLISY_WIDTH_MAX_MM = 1500;
 export const PLISY_HEIGHT_MIN_MM = 200;
-export const PLISY_HEIGHT_MAX_MM = 2300;
+// właściciel 30.11.2026: wysokość do 300 cm (CRM: wiersze cennika 2600/2800/3000 mm)
+export const PLISY_HEIGHT_MAX_MM = 3000;
 export const PLISY_OVERSIZE_WIDTH_MM = 1500;
 export const PLISY_OVERSIZE_TIER_2_MM = 2000;
 export const PLISY_OVERSIZE_TIER_1_AMOUNT = 19.9;
