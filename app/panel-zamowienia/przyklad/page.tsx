@@ -18,7 +18,7 @@ const PRZYKLAD: PanelData = {
     placedAt: "11.11.2026, 14:32",
     status: "W produkcji",
     stage: 2,
-    eta: { from: "czw. 19.11", to: "pon. 23.11", productionDays: 7 },
+    eta: { from: "czw. 19.11", to: "pon. 23.11", productionDays: 9 },
     items: [
       {
         name: "Moskitiera ramkowa",

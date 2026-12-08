@@ -194,7 +194,7 @@ export function LejekBezpiecznie({ onPomiar }: { onPomiar: () => void }) {
     {
       id: "wysylka",
       tytul: `Wyślemy najpóźniej ${kiedy}, ${d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })}`,
-      tresc: "7 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Dostawa 0 zł.",
+      tresc: "9 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Dostawa 0 zł.",
     },
   ];
   return (

@@ -338,7 +338,7 @@ export function LejekBezRyzyka({ onPomiar }: { onPomiar: () => void }) {
         <div className="lj-r">
           <Ikona d={IKONY_Z.zegar} />
           <b>Wyślemy najpóźniej {kiedy}, {d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })}</b>
-          <span>7 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.</span>
+          <span>9 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.</span>
         </div>
       </div>
     </section>
@@ -362,8 +362,8 @@ function swieta(rok: number): Set<string> {
   return new Set(["1-1", "1-6", "5-1", "5-3", "8-15", "11-1", "11-11", "12-24", "12-25", "12-26", plus(1), plus(60)]);
 }
 
-/** Dzień wysyłki: produkcja 7 dni roboczych (bez weekendów i świąt) od jutra. */
-export function dzienWysylki(od: Date = new Date(), dni = 7): Date {
+/** Dzień wysyłki: produkcja 9 dni roboczych (właściciel 8.12.2026: +2 dni) (bez weekendów i świąt) od jutra. */
+export function dzienWysylki(od: Date = new Date(), dni = 9): Date {
   const d = new Date(od.getFullYear(), od.getMonth(), od.getDate());
   let n = 0;
   while (n < dni) {
@@ -527,7 +527,7 @@ export function LejekDostawa({ paypo }: { paypo: boolean }) {
       <p className="pm-eyebrow">Dostawa i płatność</p>
       <h2 id="lj-dost-t" className="pm-title">Zamów dziś – wyślemy najpóźniej {dzien}</h2>
       <ul className="lj-dost-l">
-        <li><b>Produkcja 7 dni roboczych</b> u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.</li>
+        <li><b>Produkcja 9 dni roboczych</b> u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.</li>
         <li><b>Płatność:</b> BLIK, karta, przelew{paypo ? ", PayPo – zapłać za 30 dni" : ""}, raty albo za pobraniem.</li>
         <li><b>30 dni na zwrot</b> bez podania przyczyny – także plis zrobionych na Twój wymiar.</li>
       </ul>

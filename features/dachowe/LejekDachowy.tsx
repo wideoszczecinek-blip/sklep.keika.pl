@@ -5,7 +5,7 @@
 // nie zna produktu”). Kolejność: co to jest → dowód społeczny → kupujesz bez ryzyka (przede wszystkim dobór do modelu
 // okna po tabliczce znamionowej) → jakość → ceny typowych okien z CAŁY DOM → pomiar → opinie → FAQ od obiekcji.
 // Bez wizualizatora (wersja dachowa jeszcze nie gotowa). Fakty tylko z landing-content.ts obu produktów,
-// company-legal.ts i agent-catalog.ts (produkcja: rolety dachowe 5, plisy dachowe 7 dni roboczych). Marki okien
+// company-legal.ts i agent-catalog.ts (produkcja: rolety dachowe 7, plisy dachowe 9 dni roboczych). Marki okien
 // wyłącznie jako przeznaczenie („do okna VELUX MK06”), nigdy jako nazwa produktu. Ceny z cenników konfiguratora.
 import { trackShopStep } from "@/lib/track-step";
 import { COMPANY_LEGAL } from "@/lib/company-legal";
