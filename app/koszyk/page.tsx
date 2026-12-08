@@ -2135,7 +2135,12 @@ export default function CartPage() {
       setDiscountError(
         retiredPromoCodeMessage(code) || (checkError instanceof Error ? checkError.message : "Nie udało się sprawdzić kodu."),
       );
-      trackCheckoutIssue("discount_code_invalid", code);
+      // Powód odrzucenia + czy kod wpisał klient, czy koszyk sprawdził go sam (zapamiętany kod
+      // osobisty, RATUJ- przy zmianie liczby sztuk) - raport CRM odróżnia pomyłkę klienta od reguły.
+      trackCheckoutIssue("discount_code_invalid", code, {
+        message: (checkError instanceof Error ? checkError.message : "").slice(0, 200),
+        auto: codeOverride !== undefined,
+      });
     } finally {
       setDiscountChecking(false);
     }
@@ -4994,7 +4999,9 @@ export default function CartPage() {
                     onClick={() => {
                       setError("");
                       submittedRef.current = false;
-                      void submitOrder();
+                      // Błąd pokazuje już submitOrder (setError + checkout_error) - bez .catch odmowa
+                      // (np. limit zamówień za pobraniem) wracała jako nieobsłużony błąd JS.
+                      void submitOrder().catch(() => {});
                     }}
                   >
                     Spróbuj ponownie

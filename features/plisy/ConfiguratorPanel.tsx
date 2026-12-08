@@ -234,21 +234,47 @@ export default function ConfiguratorPanel({
 
   useEffect(() => {
     let cancelled = false;
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    let backgroundRetries = 0;
+    let failedOnce = false;
     setLoadState("loading");
-    fetchPlisyProfile().then((result) => {
-      if (cancelled) return;
-      if (!result || result.hardware.length === 0 || result.fabricGroups.length === 0) {
-        setLoadState("error");
-        trackShopStep("configurator_load_failed", "plisy", { ms_since_nav: Math.round(performance.now()) });
-        return;
-      }
-      // Klient wraca z tkaniną wycofaną z oferty (koszyk / zapisana wycena) - dokładamy ją tylko dla niego.
-      setProfile(withCartFabric(result, initialValues?.fabricGroupLabel, initialValues?.fabricLabel));
-      setLoadState("ready");
-      trackShopStep("configurator_ready", "plisy", { ms_since_nav: Math.round(performance.now()) });
-    });
+    // load_ms = czas samego wczytania profilu. ms_since_nav liczy od wejścia na stronę, więc panel
+    // otwarty po kilku minutach (edycja w koszyku, kolejne okno) wyglądał w CRM jak "wolny konfigurator".
+    const load = () => {
+      const startedAt = performance.now();
+      fetchPlisyProfile().then((result) => {
+        if (cancelled) return;
+        if (!result || result.hardware.length === 0 || result.fabricGroups.length === 0) {
+          if (!failedOnce) {
+            failedOnce = true;
+            setLoadState("error");
+            trackShopStep("configurator_load_failed", "plisy", { ms_since_nav: Math.round(performance.now()), load_ms: Math.round(performance.now() - startedAt) });
+          }
+          // 8.12.2026: 19 wejść w 30 dni utknęło na komunikacie o błędzie (słaby zasięg, chwilowy brak
+          // odpowiedzi CRM) - próbujemy dalej w tle, a gdy się uda, konfigurator po prostu się pojawia.
+          if (backgroundRetries < 4) {
+            backgroundRetries += 1;
+            retryTimer = setTimeout(load, 15000);
+          }
+          return;
+        }
+        // Klient wraca z tkaniną wycofaną z oferty (koszyk / zapisana wycena) - dokładamy ją tylko dla niego.
+        setProfile(withCartFabric(result, initialValues?.fabricGroupLabel, initialValues?.fabricLabel));
+        setLoadState("ready");
+        trackShopStep(failedOnce ? "configurator_recovered" : "configurator_ready", "plisy", { ms_since_nav: Math.round(performance.now()), load_ms: Math.round(performance.now() - startedAt) });
+      });
+    };
+    const onOnline = () => {
+      if (!failedOnce || cancelled) return;
+      if (retryTimer) clearTimeout(retryTimer);
+      load();
+    };
+    load();
+    window.addEventListener("online", onOnline);
     return () => {
       cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+      window.removeEventListener("online", onOnline);
     };
   }, []);
 

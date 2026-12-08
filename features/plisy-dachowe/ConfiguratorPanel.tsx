@@ -128,17 +128,19 @@ export default function ConfiguratorPanel({
 
   useEffect(() => {
     let cancelled = false;
+    // load_ms = czas samego wczytania (ms_since_nav liczy od wejścia na stronę).
+    const loadStartedAt = performance.now();
     void fetchPlisyProfile().then((result) => {
       if (cancelled) return;
       if (!result || result.fabricGroups.length === 0 || result.tables.length === 0) {
         setLoadState("error");
-        trackShopStep("configurator_load_failed", PD_PRODUCT_SLUG, { ms_since_nav: Math.round(performance.now()) });
+        trackShopStep("configurator_load_failed", PD_PRODUCT_SLUG, { ms_since_nav: Math.round(performance.now()), load_ms: Math.round(performance.now() - loadStartedAt) });
         return;
       }
       // Klient wraca z tkaniną wycofaną z oferty (koszyk / zapisana wycena) - dokładamy ją tylko dla niego.
       setProfile(withCartFabric(result, initialValues?.fabricGroupLabel, initialValues?.fabricLabel));
       setLoadState("ready");
-      trackShopStep("configurator_ready", PD_PRODUCT_SLUG, { ms_since_nav: Math.round(performance.now()) });
+      trackShopStep("configurator_ready", PD_PRODUCT_SLUG, { ms_since_nav: Math.round(performance.now()), load_ms: Math.round(performance.now() - loadStartedAt) });
     });
     // Only the "Skąd wziąć model okna" help block is read off the roof-blind
     // profile (cached promise - free once the roof landing fetched it).

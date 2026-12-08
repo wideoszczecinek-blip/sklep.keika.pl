@@ -132,6 +132,8 @@ export default function ConfiguratorPanel({
 
   useEffect(() => {
     let cancelled = false;
+    // load_ms = czas samego wczytania (ms_since_nav liczy od wejścia na stronę).
+    const loadStartedAt = performance.now();
     void fetchRoofBlindProfile().then((result) => {
       if (cancelled) return;
       setProfile(result);
@@ -139,7 +141,7 @@ export default function ConfiguratorPanel({
       if (result.source === "bundled") {
         trackShopStep("configurator_profile_fallback", PRODUCT_SLUG, { reason: roofBlindProfileFallbackReason() });
       }
-      trackShopStep("configurator_ready", PRODUCT_SLUG, { ms_since_nav: Math.round(performance.now()), source: result.source });
+      trackShopStep("configurator_ready", PRODUCT_SLUG, { ms_since_nav: Math.round(performance.now()), load_ms: Math.round(performance.now() - loadStartedAt), source: result.source });
     });
     void fetchRoofWindowLibrary().then((result) => {
       if (cancelled) return;

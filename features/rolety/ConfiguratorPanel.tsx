@@ -227,16 +227,18 @@ export default function RoletyConfiguratorPanel({
   useEffect(() => {
     let cancelled = false;
     setLoadState("loading");
+    // load_ms = czas samego wczytania (ms_since_nav liczy od wejścia na stronę).
+    const loadStartedAt = performance.now();
     fetchRoletyProfile(slug).then((result) => {
       if (cancelled) return;
       if (!result || result.mountOptions.length === 0 || result.fabricGroups.length === 0 || result.tables.length === 0) {
         setLoadState("error");
-        trackShopStep("configurator_load_failed", slug, { ms_since_nav: Math.round(performance.now()) });
+        trackShopStep("configurator_load_failed", slug, { ms_since_nav: Math.round(performance.now()), load_ms: Math.round(performance.now() - loadStartedAt) });
         return;
       }
       setProfile(result);
       setLoadState("ready");
-      trackShopStep("configurator_ready", slug, { ms_since_nav: Math.round(performance.now()) });
+      trackShopStep("configurator_ready", slug, { ms_since_nav: Math.round(performance.now()), load_ms: Math.round(performance.now() - loadStartedAt) });
     });
     return () => {
       cancelled = true;
