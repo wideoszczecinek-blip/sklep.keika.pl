@@ -1466,7 +1466,7 @@ export default function ConfiguratorPanel({
                 })}
               </div>
             </div>
-
+            {bracketRequired ? <PlisyNonInvasiveRules /> : null}
           </div>
         </section>
       ) : null}
@@ -1502,6 +1502,7 @@ export default function ConfiguratorPanel({
                   </p>
                   {/* Instrukcja pomiaru pod NOWY montaż od razu w alercie
                       (właściciel, 07.10) - nie trzeba jej szukać po zmianie. */}
+                  {toNonInvasive ? <PlisyNonInvasiveRules compact /> : null}
                   <div className="plisy-mount-alert-guide">
                     <PlisyMeasureGuide fixedMode={toNonInvasive ? "bezinwazyjny" : "standard"} startDelayMs={500} unit={dimensionUnit} />
                   </div>
@@ -2581,5 +2582,27 @@ export default function ConfiguratorPanel({
         </div>
       ) : null}
     </>
+  );
+}
+
+/** Zasady montażu bez wiercenia (właściciel 10.12.2026) - widoczne zawsze,
+ * gdy klient wybierze montaż bezinwazyjny, i w alercie zmiany montażu.
+ * Ta sama wiedza jest w czacie (CRM core/lib/chat_bot.php, sekcja PLISY). */
+function PlisyNonInvasiveRules({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={`plisy-noninvasive-rules ${compact ? "is-compact" : ""}`} role="note">
+      <strong className="plisy-noninvasive-rules-title">Montaż bez wiercenia – ważne przed pomiarem</strong>
+      <ul>
+        <li>
+          <b>Jedna plisa na całe skrzydło.</b> Jeśli drzwi balkonowe mają poprzeczkę, plisa ją omija i zasłania całe skrzydło.
+          Dwóch osobnych plis bez wiercenia na jednym skrzydle nie da się zamontować.
+        </li>
+        <li>
+          <b>Tylko skrzydła otwierane.</b> Do okien stałych (fix, witrynowych), które się nie otwierają, montaż bez wiercenia nie
+          pasuje – wtedy wybierz montaż przykręcany.
+        </li>
+        <li>Montaż przykręcany: osobna plisa na każdą szybę (skrzydło z poprzeczką = 2 plisy).</li>
+      </ul>
+    </div>
   );
 }
