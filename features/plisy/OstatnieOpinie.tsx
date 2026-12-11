@@ -8,6 +8,8 @@
 // Dane: CRM shop-public/latest_reviews.php (pobierane na serwerze w app/plisy/page.tsx, bez migania). Tylko opinie
 // zweryfikowane zakupem w sklepie (link z prośby o opinię po doręczeniu), 4–5★, ze zgodą klienta na publikację -
 // zasady w CRM core/lib/shop_customer_reviews.php. Mniej niż 3 opinie = sekcji nie ma.
+// 11.12.2026: opinie publikuje Opiekun opinii Agencji (pochlebne same, inne po akceptacji właściciela); pod opinią
+// pokazujemy odpowiedź sprzedawcy, gdy jest (pole odpowiedz).
 import { useEffect, useRef, useState } from "react";
 
 export type OstatniaOpinia = {
@@ -19,6 +21,8 @@ export type OstatniaOpinia = {
   zakup_dnia: string | null;
   zakup: string;
   opinia_dnia: string;
+  /** Odpowiedź sprzedawcy pod opinią (11.12.2026, właściciel: „na wszystkie opinie trzeba odpowiadać”; pisze Agencja AI w CRM). */
+  odpowiedz?: string | null;
 };
 
 const MIN_OPINII = 3;
@@ -96,6 +100,12 @@ export function OstatnieOpinie({ opinie }: { opinie: OstatniaOpinia[] | null | u
                 <span className="oo-gwiazdki-puste">{"★".repeat(Math.max(0, 5 - o.gwiazdki))}</span>
               </div>
               <blockquote className="oo-tekst">„{o.tekst}”</blockquote>
+              {o.odpowiedz ? (
+                <p className="oo-odpowiedz">
+                  <b>Odpowiedź KEIKA</b>
+                  {o.odpowiedz}
+                </p>
+              ) : null}
               <figcaption className="oo-podpis">
                 <b>
                   {o.imie}

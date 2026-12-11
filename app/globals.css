@@ -27088,6 +27088,10 @@ html.cart-item-editing body > .rd-modal--top:not(.plisy-mount-alert) { z-index: 
 .oo-gwiazdki-puste { color: #d7dde5; }
 .oo-tekst { margin: 0; font-size: 0.93rem; line-height: 1.45; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .oo-karta.is-open .oo-tekst { -webkit-line-clamp: unset; display: block; }
+/* Odpowiedź sprzedawcy pod opinią (11.12.2026) - krótka, pełna po dotknięciu karty. */
+.oo-odpowiedz { margin: 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--accent); border-radius: 0 0.5rem 0.5rem 0; background: #f1fafa; font-size: 0.82rem; line-height: 1.4; color: #334155; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.oo-odpowiedz b { display: block; font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-deep); }
+.oo-karta.is-open .oo-odpowiedz { -webkit-line-clamp: unset; display: block; }
 .oo-podpis { display: grid; gap: 0.1rem; font-size: 0.8rem; line-height: 1.35; color: #64748b; }
 .oo-podpis b { color: #12233a; font-size: 0.86rem; }
 .oo-zweryfikowany { color: #0f766e; font-weight: 600; }
