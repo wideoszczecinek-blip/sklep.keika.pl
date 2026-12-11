@@ -4,7 +4,7 @@
 export type ProduktDachowy = "plisy-dachowe" | "rolety-dachowe";
 
 /** Dni robocze produkcji (agent-catalog.ts). */
-export const DNI_PRODUKCJI: Record<ProduktDachowy, number> = { "plisy-dachowe": 9, "rolety-dachowe": 7 };
+export const DNI_PRODUKCJI: Record<ProduktDachowy, number> = { "plisy-dachowe": 7, "rolety-dachowe": 5 };
 
 export const OPIS: Record<ProduktDachowy, { lead: string; tekst: string; cechy: [string, string][] }> = {
   "plisy-dachowe": {

@@ -83,7 +83,7 @@ const MEASURE_FAQ = {
 };
 const LEAD_FAQ = {
   question: "Ile czeka się na żaluzję?",
-  answer: "Do 17 dni roboczych od zaksięgowania wpłaty. Żaluzja jest wykonywana na Twój wymiar i wysyłana kurierem.",
+  answer: "Do 15 dni roboczych od zaksięgowania wpłaty. Żaluzja jest wykonywana na Twój wymiar i wysyłana kurierem.",
 };
 const SIDE_FAQ = {
   question: "Po której stronie będzie sterowanie?",
@@ -139,7 +139,7 @@ export const ZALUZJE_RODZAJE: Record<ZaluzjeRodzajSlug, ZaluzjeRodzajCopy> = {
     h1: "Żaluzje aluminiowe na wymiar",
     seoTitle: "Żaluzje aluminiowe na wymiar - lamele 16, 25, 35 i 50 mm | KEIKA",
     seoDescription:
-      "Żaluzje aluminiowe na wymiar: lamele 16, 25, 35 i 50 mm, ponad 150 kolorów, także perforowane i z nadrukiem drewna. Montaż w świetle szyby, na skrzydło lub na ścianę, sterowanie po wybranej stronie. Realizacja do 17 dni roboczych.",
+      "Żaluzje aluminiowe na wymiar: lamele 16, 25, 35 i 50 mm, ponad 150 kolorów, także perforowane i z nadrukiem drewna. Montaż w świetle szyby, na skrzydło lub na ścianę, sterowanie po wybranej stronie. Realizacja do 15 dni roboczych.",
     lead: "Cienkie lamele z aluminium - lekkie, odporne na wilgoć i łatwe w czyszczeniu. Najszerszy wybór kolorów i najwęższe lamele, które mieszczą się na skrzydle okna.",
     description: [
       "Żaluzja aluminiowa to najbardziej uniwersalna osłona okienna: lamele nie chłoną wilgoci, nie odkształcają się od pary i wystarczy je przetrzeć wilgotną ściereczką. Dlatego sprawdzają się w kuchni, łazience i biurze, ale też w sypialni, gdzie liczy się szybkie przyciemnienie.",
@@ -203,7 +203,7 @@ export const ZALUZJE_RODZAJE: Record<ZaluzjeRodzajSlug, ZaluzjeRodzajCopy> = {
     h1: "Żaluzje PCV drewnopodobne na wymiar",
     seoTitle: "Żaluzje PCV drewnopodobne na wymiar - lamele 35, 50 i 65 mm | KEIKA",
     seoDescription:
-      "Żaluzje z lamelami PCV o wyglądzie drewna, na wymiar: 35, 50 i 65 mm, gładkie i z wyczuwalną strukturą CEDRO. Odporne na wilgoć - do kuchni i łazienki. Realizacja do 17 dni roboczych.",
+      "Żaluzje z lamelami PCV o wyglądzie drewna, na wymiar: 35, 50 i 65 mm, gładkie i z wyczuwalną strukturą CEDRO. Odporne na wilgoć - do kuchni i łazienki. Realizacja do 15 dni roboczych.",
     lead: "Wygląd drewnianej żaluzji bez obaw o wilgoć. Lamele z PCV nie pęcznieją, nie pękają i nie blakną - tam, gdzie drewno by nie wytrzymało.",
     description: [
       "Żaluzje PCV drewnopodobne (faux wood) mają szerokie lamele, które z odległości wyglądają jak drewno, ale są z tworzywa. Para z kuchni, wilgoć w łazience i mycie na mokro im nie szkodzą, dlatego to najczęstszy wybór do pomieszczeń, w których drewno szybko by się odkształciło.",
@@ -250,7 +250,7 @@ export const ZALUZJE_RODZAJE: Record<ZaluzjeRodzajSlug, ZaluzjeRodzajCopy> = {
     h1: "Żaluzje drewniane na wymiar",
     seoTitle: "Żaluzje drewniane na wymiar - basswood, abachi, prime wood | KEIKA",
     seoDescription:
-      "Żaluzje drewniane na wymiar: lipa basswood, abachi i prime wood, lamele 25, 35, 50 i 65 mm, wersje z ozdobną taśmą. Ciepły, naturalny wygląd do salonu i sypialni. Realizacja do 17 dni roboczych.",
+      "Żaluzje drewniane na wymiar: lipa basswood, abachi i prime wood, lamele 25, 35, 50 i 65 mm, wersje z ozdobną taśmą. Ciepły, naturalny wygląd do salonu i sypialni. Realizacja do 15 dni roboczych.",
     lead: "Prawdziwe drewno: ciepłe w dotyku, z naturalnym rysunkiem słojów. Żaluzja, która wygląda jak mebel, a nie jak osłona.",
     description: [
       "Żaluzje drewniane robią z okna element wystroju. Lamele z lipy basswood są lekkie i mają równy rysunek, abachi ma wyraźniejszą strukturę i jest jeszcze lżejsze, a prime wood ma szczotkowane lamele z wyczuwalną fakturą i rustykalnym charakterem.",
@@ -321,7 +321,7 @@ export const ZALUZJE_RODZAJE: Record<ZaluzjeRodzajSlug, ZaluzjeRodzajCopy> = {
     h1: "Żaluzje bambusowe na wymiar",
     seoTitle: "Żaluzje bambusowe na wymiar - lamele 25, 35, 50 i 65 mm | KEIKA",
     seoDescription:
-      "Żaluzje bambusowe na wymiar: lamele 25, 35, 50 i 65 mm o naturalnym, nieregularnym rysunku, także z ozdobną taśmą (RETRO). Do wnętrz w stylu naturalnym i skandynawskim. Realizacja do 17 dni roboczych.",
+      "Żaluzje bambusowe na wymiar: lamele 25, 35, 50 i 65 mm o naturalnym, nieregularnym rysunku, także z ozdobną taśmą (RETRO). Do wnętrz w stylu naturalnym i skandynawskim. Realizacja do 15 dni roboczych.",
     lead: "Lamele z prasowanego bambusa o naturalnym, nieregularnym rysunku. Lekkość i ciepło naturalnego materiału we wnętrzach w stylu boho, japandi i skandynawskim.",
     description: [
       "Bambus ma charakterystyczny, „żywy” rysunek z delikatnymi kolankami - każda lamela wygląda trochę inaczej, więc żaluzja nie jest płaska wizualnie jak tworzywo. To dobry wybór do salonu, sypialni i pokoju dziennego, gdzie liczy się naturalny klimat.",

@@ -11,12 +11,12 @@ import { ROLETY_COPY, isRoletySlug } from "@/features/rolety/shared";
 /** Dni robocze produkcji wg produktu (agent-catalog.ts, ROLETY_COPY). Moskitiery: termin z planu produkcji,
  * którego sklep nie zna - przyjmujemy ostrożnie 7 dni. */
 export function dniProdukcji(slug: string): number {
-  if (slug === "rolety-dachowe") return 7;
-  if (slug === "plisy" || slug === "plisy-dachowe") return 9;
+  if (slug === "rolety-dachowe") return 5;
+  if (slug === "plisy" || slug === "plisy-dachowe") return 7;
   if (isRoletySlug(slug)) return ROLETY_COPY[slug].leadTimeDays;
-  if (slug.startsWith("zaluzj")) return 17;
+  if (slug.startsWith("zaluzj")) return 15;
   if (slug.startsWith("moskitier")) return 7;
-  return 12;
+  return 10;
 }
 
 export const DZIEN_TYGODNIA = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];

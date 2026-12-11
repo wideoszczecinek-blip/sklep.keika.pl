@@ -238,7 +238,7 @@ export const ROLETY_HUB_FAQ: Array<{ question: string; answer: string }> = [
     question: "Czym różni się Deko od Termo?",
     answer: "Deko przepuszcza rozproszone światło i chroni przed wzrokiem z zewnątrz. Termo nie przepuszcza światła i ma od strony okna powłokę odbijającą ciepło - do sypialni i pokoju dziecka.",
   },
-  { question: "Ile czeka się na roletę?", answer: "Produkujemy ją na Twój wymiar i wysyłamy do 12 dni roboczych od zaksięgowania wpłaty." },
+  { question: "Ile czeka się na roletę?", answer: "Produkujemy ją na Twój wymiar i wysyłamy do 10 dni roboczych od zaksięgowania wpłaty." },
   { question: "Jaka jest gwarancja?", answer: "Na rolety z naszej produkcji dajemy 5 lat gwarancji i 30 dni na zwrot." },
 ];
 
