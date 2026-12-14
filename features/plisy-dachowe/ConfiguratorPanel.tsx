@@ -14,6 +14,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type
 import PromoSaveModal from "@/app/components/promo-save-modal";
 import SaveShareWidget from "@/app/components/save-share-widget";
 import { optimizeImageUrl } from "@/lib/image-optim";
+import { CART_QTY_MAX } from "@/lib/cart";
 import { useProductPriceAdjustment } from "@/lib/price-adjustment";
 import { buildRescuePosition, hasSeenRescueModal, isRescueDismissedForGood, markRescueDismissedForGood, markRescueModalShown } from "@/lib/rescue";
 import { trackShopStep } from "@/lib/track-step";
@@ -350,7 +351,7 @@ export default function ConfiguratorPanel({
         : MANUAL_MODEL_LABEL;
   const windowCertain = windowChoice?.kind === "library" ? windowChoice.item.is_certain : false;
 
-  const quantityNum = Math.max(1, Math.min(20, Number(quantity) || 1));
+  const quantityNum = Math.max(1, Math.min(CART_QTY_MAX, Number(quantity) || 1));
   const unitPrice =
     profile && hasWindowInfo && selectedHardware && selectedFabricGroupId && selectedFabric
       ? calcPlisyDachowePrice(profile, resolvedDims.widthMm, resolvedDims.heightMm, selectedHardware, selectedFabricGroupId, selectedFabric, priceAdjustmentPercent)
@@ -1060,7 +1061,7 @@ export default function ConfiguratorPanel({
                     <div>
                       <dt>Ilość</dt>
                       <dd>
-                        <input type="number" inputMode="numeric" enterKeyHint="done" onKeyDown={numericEntryKey} min={1} max={20} value={quantity} onChange={(event) => setQuantity(event.target.value)} className="rd-qty-input" />
+                        <input type="number" inputMode="numeric" enterKeyHint="done" onKeyDown={numericEntryKey} min={1} max={CART_QTY_MAX} value={quantity} onChange={(event) => setQuantity(event.target.value)} className="rd-qty-input" />
                       </dd>
                     </div>
                     <div>

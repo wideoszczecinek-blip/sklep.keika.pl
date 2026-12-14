@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import PromoSaveModal from "@/app/components/promo-save-modal";
 import SaveShareWidget from "@/app/components/save-share-widget";
 import { optimizeImageUrl } from "@/lib/image-optim";
+import { CART_QTY_MAX } from "@/lib/cart";
 import { applyPriceAdjustment, useProductPriceAdjustment } from "@/lib/price-adjustment";
 import {
   buildRescuePosition,
@@ -234,7 +235,7 @@ export default function ConfiguratorPanel({
   };
   const widthNum = toMm(dimensionWidth);
   const heightNum = toMm(dimensionHeight);
-  const quantityNum = Math.min(20, Math.max(1, Math.round(Number(dimensionQuantity) || 1)));
+  const quantityNum = Math.min(CART_QTY_MAX, Math.max(1, Math.round(Number(dimensionQuantity) || 1)));
   // Below MOSKITIERY_RAMKOWE_MIN_DIMENSION_MM isn't a manufacturable frame -
   // flagged separately from "not filled in yet" so there's a clear inline
   // reason once the customer has actually typed something too small.
@@ -903,7 +904,7 @@ export default function ConfiguratorPanel({
                     type="number"
                     inputMode="numeric"
                     min={1}
-                    max={20}
+                    max={CART_QTY_MAX}
                     value={dimensionQuantity}
                     onChange={(event) => setDimensionQuantity(event.target.value)}
                   />

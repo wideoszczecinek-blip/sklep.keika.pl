@@ -38,7 +38,7 @@ export function isRoletySlug(slug: string | null | undefined): slug is RoletySlu
   return slug === "rolety-dzien-noc" || slug === "rolety-tradycyjne" || slug === "zaluzje" || isRoletySystemSlug(slug);
 }
 
-export const ROLETY_QTY_MAX = 50;
+export const ROLETY_QTY_MAX = 999; // = CART_QTY_MAX (lib/cart); bez importu, żeby nie robić cyklu cart -> rolety
 
 export type ChainSide = "lewa" | "prawa";
 export const CHAIN_SIDES: Array<{ id: ChainSide; label: string }> = [

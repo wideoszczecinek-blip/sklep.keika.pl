@@ -59,6 +59,7 @@ import { MOSKITIERY_RAMKOWE_ALLEGRO_REVIEWS } from "./moskitiery-ramkowe-reviews
 import {
   type CartLineItem,
   type CartSummary,
+  CART_QTY_MAX,
   addCartItem,
   calcCartOversizeSurcharge,
   calcMoskitieryCombinedSavings,
@@ -3511,7 +3512,7 @@ export default function Home({
   const meshChosen = Boolean(selectedMeshId);
   const widthNum = Number(dimensionWidth) || 0;
   const heightNum = Number(dimensionHeight) || 0;
-  const quantityNum = Math.min(20, Math.max(1, Math.round(Number(dimensionQuantity) || 1)));
+  const quantityNum = Math.min(CART_QTY_MAX, Math.max(1, Math.round(Number(dimensionQuantity) || 1)));
   const hasValidDimensions = widthNum > 0 && heightNum > 0;
   const perimeterMeters = hasValidDimensions ? moskPerimeterMeters(widthNum, heightNum) : null;
   const billedMeters = perimeterMeters !== null ? moskBilledMeters(perimeterMeters) : null;
@@ -6467,7 +6468,7 @@ export default function Home({
                               type="number"
                               inputMode="numeric"
                               min={1}
-                              max={20}
+                              max={CART_QTY_MAX}
                               value={dimensionQuantity}
                               onChange={(event) => setDimensionQuantity(event.target.value)}
                             />

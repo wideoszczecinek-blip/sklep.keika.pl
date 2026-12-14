@@ -205,7 +205,7 @@ function readSupplierOrder(raw: unknown): SsSupplierOrder | undefined {
 
 /** Górny limit sztuk w jednej pozycji koszyka (AGN-674, 1.11.2026): pole ilości
  * przyjęło kiedyś 7766279631452241920 szt. i koszyk na 10^19 zł psuł analizy. */
-export const CART_QTY_MAX = 99;
+export const CART_QTY_MAX = 999;
 
 export function readCartItems(): CartLineItem[] {
   return readCartRows()

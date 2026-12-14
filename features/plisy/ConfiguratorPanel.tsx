@@ -21,6 +21,7 @@ import { DIMENSION_UNIT_STORAGE_KEY, inputToMm, looksLikeCm as wygladaNaCm, mmTo
 import { WIZ_PICK_EVENT, type WizPickDetail, type WizPosition } from "@/lib/wizualizator/flag";
 import { createPortal } from "react-dom";
 import { optimizeImageUrl } from "@/lib/image-optim";
+import { CART_QTY_MAX } from "@/lib/cart";
 import { useProductPriceAdjustment } from "@/lib/price-adjustment";
 import { trackShopStep } from "@/lib/track-step";
 import { clearConfiguratorState, reportConfiguratorState } from "@/lib/configurator-state";
@@ -643,7 +644,7 @@ export default function ConfiguratorPanel({
   const dimensionsValid = profile
     ? ((widthNum >= profile.widthMinMm && widthNum <= profile.widthMaxMm) || splitActive) && heightInRange
     : false;
-  const quantityNum = Math.min(20, Math.max(1, Math.round(Number(quantity) || 1)));
+  const quantityNum = Math.min(CART_QTY_MAX, Math.max(1, Math.round(Number(quantity) || 1)));
 
   // Pozycje, które faktycznie pójdą do koszyka: zapisane rozmiary + ten
   // właśnie wpisywany (o ile poprawny). Edytowana pozycja podmienia samą
@@ -2179,7 +2180,7 @@ export default function ConfiguratorPanel({
                   type="number" data-numeric-field="" enterKeyHint="done" onKeyDown={numericEntryKey}
                   inputMode="numeric"
                   min={1}
-                  max={20}
+                  max={CART_QTY_MAX}
                   value={quantity}
                   onChange={(event) => setQuantity(event.target.value)}
                 />
