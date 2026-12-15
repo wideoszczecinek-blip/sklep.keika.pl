@@ -101,6 +101,7 @@ import { cartFormBucket, getCartFormArm, rememberCartFormShare, type CartFormArm
 import { cartEtaBucket, getCartEtaArm, rememberCartEtaShare, type CartEtaArm } from "@/lib/cart-eta-ab";
 import CartV2, { CartV2Boundary } from "./cart-v2";
 import CartTrust, { CartDostawaBaner, CartFinanceTop, Reveal } from "./cart-trust";
+import { przerwaSwiatecznaAktywna } from "@/features/plisy/Premium"; // w przerwie świątecznej baner terminu widzą obie grupy testu
 import CartContact from "./cart-contact";
 import { BankMarquee, BankPicker, CartPromoCarousel, DeliveryLogo } from "./cart-extras";
 import BlikWaitPanel from "./blik-wait";
@@ -4384,7 +4385,7 @@ export default function CartPage() {
                   {/* termin dostawy na banerze (właściciel 9.11.2026); w sekcji dostawy nad danymi – węższy i nie stoi
                       nad banerem rat (dwie grafiki z ludźmi jedna nad drugą wyglądały słabo) */}
                   {/* test 50:50 od 10.11.2026 (lib/cart-eta-ab.ts): baner tylko w grupie „baner” */}
-                  {cartEtaArm === "baner" ? <CartDostawaBaner slugs={items.map((item) => item.productSlug)} /> : null}
+                  {cartEtaArm === "baner" || (cartEtaArm && przerwaSwiatecznaAktywna()) ? <CartDostawaBaner slugs={items.map((item) => item.productSlug)} /> : null}
                   <div className="checkout-delivery-fold">
                   <div className="cart-delivery-options">
                     {availableDeliveryMethods.map((method) => {

@@ -307,7 +307,7 @@ const IKONY_Z = {
 /** Zbicie obiekcji - mocna sekcja zaraz po opisie: zwrot, gwarancja, pomyłka w pomiarze, „czy to nie oszustwo”, termin. */
 export function LejekBezRyzyka({ onPomiar }: { onPomiar: () => void }) {
   const c = COMPANY_LEGAL;
-  const d = dzienWysylki();
+  const d = wysylkaZamowienia();
   const kiedy = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"][d.getDay()];
   return (
     <section className="lj-ryzyko" aria-labelledby="lj-ryzyko-t">
@@ -338,7 +338,7 @@ export function LejekBezRyzyka({ onPomiar }: { onPomiar: () => void }) {
         <div className="lj-r">
           <Ikona d={IKONY_Z.zegar} />
           <b>Wyślemy najpóźniej {kiedy}, {d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })}</b>
-          <span>7 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.</span>
+          <span>7 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.{przerwaSwiatecznaAktywna() ? ` ${PRZERWA_DOPISEK}` : ""}</span>
         </div>
       </div>
     </section>
@@ -362,13 +362,40 @@ function swieta(rok: number): Set<string> {
   return new Set(["1-1", "1-6", "5-1", "5-3", "8-15", "11-1", "11-11", "12-24", "12-25", "12-26", plus(1), plus(60)]);
 }
 
-/** Dzień wysyłki: produkcja 7 dni roboczych (bez weekendów i świąt) od jutra. */
+// ---------------------------------------------------------------- przerwa świąteczna 2026/27
+// Właściciel 15.12.2026: „dodaj cały okres międzyświąteczny jako przerwę inwentaryzacyjną. Zamówienia złożone
+// od dziś deklarujemy dostawę po Nowym Roku. Uzasadnij to inwentaryzacją i okresem międzyświątecznym – też
+// jesteśmy ludźmi i święta spędzamy w gronie rodzinnym”. Dni przerwy = dni wolne w dzienWysylki (wszystkie daty
+// w sklepie przesuwają się same), a zamówienie złożone od 15.12 do końca przerwy nie wyjdzie przed pierwszym
+// dniem roboczym po przerwie (wysylkaZamowienia). Po 1.01.2027 wszystko działa jak dawniej.
+export const PRZERWA_SWIATECZNA = { od: new Date(2026, 11, 24), do: new Date(2027, 0, 1), zamowieniaOd: new Date(2026, 11, 15) };
+export const PRZERWA_DOPISEK = "Między świętami a Nowym Rokiem robimy coroczną inwentaryzację, a święta – jak wszyscy – spędzamy z rodzinami, dlatego zamówienia z grudnia wysyłamy po Nowym Roku.";
+const dzienStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+function wPrzerwie(d: Date): boolean {
+  const x = dzienStart(d);
+  return x >= PRZERWA_SWIATECZNA.od && x <= PRZERWA_SWIATECZNA.do;
+}
+/** Czy zamówienie złożone tego dnia dostaje termin po przerwie (i czy pokazujemy komunikat o przerwie). */
+export function przerwaSwiatecznaAktywna(dzis: Date = new Date()): boolean {
+  const x = dzienStart(dzis);
+  return x >= PRZERWA_SWIATECZNA.zamowieniaOd && x <= PRZERWA_SWIATECZNA.do;
+}
+/** Dzień wysyłki zamówienia złożonego (opłaconego) w dniu `od`: jak dzienWysylki, ale w okresie przerwy
+ * świątecznej nie wcześniej niż pierwszy dzień roboczy po niej. */
+export function wysylkaZamowienia(od: Date = new Date(), dni = 7): Date {
+  const d = dzienWysylki(od, dni);
+  if (!przerwaSwiatecznaAktywna(od)) return d;
+  const pierwszy = dzienWysylki(PRZERWA_SWIATECZNA.do, 1);
+  return d < pierwszy ? pierwszy : d;
+}
+
+/** Dzień wysyłki: produkcja 7 dni roboczych (bez weekendów, świąt i przerwy świątecznej) od jutra. */
 export function dzienWysylki(od: Date = new Date(), dni = 7): Date {
   const d = new Date(od.getFullYear(), od.getMonth(), od.getDate());
   let n = 0;
   while (n < dni) {
     d.setDate(d.getDate() + 1);
-    const wolne = d.getDay() === 0 || d.getDay() === 6 || swieta(d.getFullYear()).has(`${d.getMonth() + 1}-${d.getDate()}`);
+    const wolne = d.getDay() === 0 || d.getDay() === 6 || swieta(d.getFullYear()).has(`${d.getMonth() + 1}-${d.getDate()}`) || wPrzerwie(d);
     if (!wolne) n++;
   }
   return d;
@@ -519,7 +546,7 @@ export function LejekPomiarTresc({ onAnimacja, onCzat }: { onAnimacja: () => voi
 
 /** Kiedy dostanę i jak zapłacę. */
 export function LejekDostawa({ paypo }: { paypo: boolean }) {
-  const d = dzienWysylki();
+  const d = wysylkaZamowienia();
   const kiedy = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"][d.getDay()];
   const dzien = `${kiedy}, ${d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })}`;
   return (
@@ -528,6 +555,7 @@ export function LejekDostawa({ paypo }: { paypo: boolean }) {
       <h2 id="lj-dost-t" className="pm-title">Zamów dziś – wyślemy najpóźniej {dzien}</h2>
       <ul className="lj-dost-l">
         <li><b>Produkcja 7 dni roboczych</b> u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.</li>
+        {przerwaSwiatecznaAktywna() ? <li><b>Przerwa świąteczna:</b> {PRZERWA_DOPISEK}</li> : null}
         <li><b>Płatność:</b> BLIK, karta, przelew{paypo ? ", PayPo – zapłać za 30 dni" : ""}, raty albo za pobraniem.</li>
         <li><b>30 dni na zwrot</b> bez podania przyczyny – także plis zrobionych na Twój wymiar.</li>
       </ul>

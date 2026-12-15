@@ -12,7 +12,7 @@ import { COMPANY_LEGAL, paymentOperatorsLabel, type PaymentFlags } from "@/lib/c
 import { CRM_PUBLIC_BASE } from "@/app/components/payment-methods";
 import { useCompanyRating } from "./Reviews";
 import { opinieLabel } from "./LandingV2";
-import { dzienWysylki } from "./Premium";
+import { PRZERWA_DOPISEK, przerwaSwiatecznaAktywna, wysylkaZamowienia } from "./Premium";
 import { OstatnieOpinie, type OstatniaOpinia } from "./OstatnieOpinie";
 import LiveConfiguring from "@/app/components/live-configuring";
 
@@ -162,7 +162,7 @@ function useOperatorzy(): string {
 export function LejekBezpiecznie({ onPomiar }: { onPomiar: () => void }) {
   const c = COMPANY_LEGAL;
   const operatorzy = useOperatorzy();
-  const d = dzienWysylki();
+  const d = wysylkaZamowienia();
   const kiedy = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"][d.getDay()];
   const punkty: { id: string; tytul: string; tresc: React.ReactNode }[] = [
     {
@@ -194,7 +194,7 @@ export function LejekBezpiecznie({ onPomiar }: { onPomiar: () => void }) {
     {
       id: "wysylka",
       tytul: `Wyślemy najpóźniej ${kiedy}, ${d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })}`,
-      tresc: "7 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Dostawa 0 zł.",
+      tresc: `7 dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Dostawa 0 zł.${przerwaSwiatecznaAktywna() ? ` ${PRZERWA_DOPISEK}` : ""}`,
     },
   ];
   return (

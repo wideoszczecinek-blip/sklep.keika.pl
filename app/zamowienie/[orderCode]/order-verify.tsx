@@ -9,6 +9,7 @@ import CartTrustBlock from "@/app/components/cart-trust-block";
 import { useSearchParams } from "next/navigation";
 import type { PublicOrder } from "@/lib/shop-public";
 import { dataZCrm, przewidywanaDostawa } from "@/lib/delivery-eta";
+import { PRZERWA_DOPISEK, przerwaSwiatecznaAktywna } from "@/features/plisy/Premium";
 import { clearCart, formatPln, NON_PRODUCT_POSITION_SLUGS, readCartItems } from "@/lib/cart";
 import { crmGetJson } from "@/lib/crm-get";
 import { trackShopStep } from "@/lib/track-step";
@@ -909,6 +910,7 @@ export default function OrderVerify({ orderCode }: { orderCode: string }) {
                         <small>
                           Produkcja do {eta.dni} dni roboczych, potem kurier w 24 h.
                           {etaFromToday ? " Liczymy od dziś - produkcję zaczynamy po zaksięgowaniu wpłaty." : ""}
+                          {przerwaSwiatecznaAktywna(etaStart) ? ` ${PRZERWA_DOPISEK}` : ""}
                         </small>
                       </dd>
                     </div>

@@ -17,7 +17,7 @@ import { COMPANY_LEGAL } from "@/lib/company-legal";
 import { useBundleDiscountRules } from "@/lib/bundle-discount";
 import { QTY_PROMO } from "@/lib/promo";
 import { optimizeImageUrl } from "@/lib/image-optim";
-import { dzienWysylki } from "@/features/plisy/Premium";
+import { PRZERWA_DOPISEK, dzienWysylki, przerwaSwiatecznaAktywna, wysylkaZamowienia } from "@/features/plisy/Premium";
 import { DNI_PRODUKCJI, TYPOWE_OKNA } from "@/features/dachowe/lejek-tresci";
 import RoofHeroScene, { type RoofHardwareTone } from "./RoofHeroScene";
 import { RD_CALLOUT, RD_FABRIC_TYPES } from "./landing-content";
@@ -171,7 +171,7 @@ export function RdBezRyzyka({ onPomiar }: { onPomiar: () => void }) {
   const dni = DNI_PRODUKCJI["rolety-dachowe"];
   // wysyłka po produkcji, kurier 24 h – najpóźniejszy dzień dostawy to kolejny dzień roboczy po wysyłce
   const [dostawa, setDostawa] = useState<Date | null>(null);
-  useEffect(() => setDostawa(dzienWysylki(dzienWysylki(new Date(), dni), 1)), [dni]);
+  useEffect(() => setDostawa(dzienWysylki(wysylkaZamowienia(new Date(), dni), 1)), [dni]);
   return (
     <section ref={ref} className={`rdl-ryzyko ${inView ? "is-in" : ""}`} aria-labelledby="rdl-ryzyko-t">
       <h2 id="rdl-ryzyko-t">Kupujesz bez ryzyka</h2>
@@ -223,7 +223,7 @@ export function RdBezRyzyka({ onPomiar }: { onPomiar: () => void }) {
           </span>
           <b>{dostawa ? `U Ciebie najpóźniej ${DNI_TYG[dostawa.getDay()]}` : "Szybka realizacja"}</b>
           <span>
-            {dostawa ? `${dostawa.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })} · ` : ""}produkcja do {dni} dni roboczych + kurier 24 h
+            {dostawa ? `${dostawa.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })} · ` : ""}produkcja do {dni} dni roboczych + kurier 24 h{dostawa && przerwaSwiatecznaAktywna() ? `. ${PRZERWA_DOPISEK}` : ""}
           </span>
         </div>
       </div>

@@ -11,7 +11,7 @@ import { trackShopStep } from "@/lib/track-step";
 import { COMPANY_LEGAL } from "@/lib/company-legal";
 import { useBundleDiscountRules } from "@/lib/bundle-discount";
 import { QTY_PROMO } from "@/lib/promo";
-import { dzienWysylki } from "@/features/plisy/Premium";
+import { PRZERWA_DOPISEK, przerwaSwiatecznaAktywna, wysylkaZamowienia } from "@/features/plisy/Premium";
 import { DNI_PRODUKCJI, OPIS, TYPOWE_OKNA, type ProduktDachowy } from "@/features/dachowe/lejek-tresci";
 import { searchRoofWindowLibrary, resolveRoofWindowDimensions, type RoofWindowLibraryItem } from "@/features/rolety-dachowe/roof-window-library";
 
@@ -87,7 +87,7 @@ export function DachBezRyzyka({ produkt, liczbaModeli, onPomiar }: { produkt: Pr
   const c = COMPANY_LEGAL;
   const n = NAZWA[produkt];
   const dni = DNI_PRODUKCJI[produkt];
-  const d = dzienWysylki(new Date(), dni);
+  const d = wysylkaZamowienia(new Date(), dni);
   const kiedy = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"][d.getDay()];
   return (
     <section className="lj-ryzyko dach-ryzyko" aria-labelledby="dach-ryzyko-t">
@@ -126,7 +126,7 @@ export function DachBezRyzyka({ produkt, liczbaModeli, onPomiar }: { produkt: Pr
         <div className="lj-r">
           <Ikona d={IKONY.zegar} />
           <b>Wyślemy najpóźniej {kiedy}, {d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })}</b>
-          <span>{dni} dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.</span>
+          <span>{dni} dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Darmowa dostawa od 79 zł.{przerwaSwiatecznaAktywna() ? ` ${PRZERWA_DOPISEK}` : ""}</span>
         </div>
       </div>
     </section>

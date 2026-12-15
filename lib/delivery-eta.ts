@@ -5,7 +5,7 @@
  * produkcji, kurier doręcza następnego dnia roboczego. Jedno źródło dla koszyka
  * (app/koszyk/cart-trust.tsx) i strony zamówienia (app/zamowienie/[orderCode]).
  */
-import { dzienWysylki } from "@/features/plisy/Premium";
+import { dzienWysylki, wysylkaZamowienia } from "@/features/plisy/Premium";
 import { ROLETY_COPY, isRoletySlug } from "@/features/rolety/shared";
 
 /** Dni robocze produkcji wg produktu (agent-catalog.ts, ROLETY_COPY). Moskitiery: termin z planu produkcji,
@@ -25,10 +25,10 @@ export type DeliveryEta = { dni: number; dostawa: Date; dzien: string; data: str
 
 /** Termin dla listy produktów, licząc od dnia `od` (domyślnie dziś). null, gdy brak produktów. */
 export function przewidywanaDostawa(slugs: string[], od: Date = new Date()): DeliveryEta | null {
-  const lista = slugs.filter(Boolean);
+  const lista = slugs.filter((s) => Boolean(s) && s !== "probki-tkanin"); // próbki to nie produkcja na wymiar
   if (!lista.length) return null;
   const dni = Math.max(...lista.map(dniProdukcji));
-  const dostawa = dzienWysylki(dzienWysylki(od, dni), 1);
+  const dostawa = dzienWysylki(wysylkaZamowienia(od, dni), 1);
   return {
     dni,
     dostawa,

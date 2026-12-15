@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import OrderPanel, { type PanelData, type PanelOrder } from "../order-panel";
 import { CRM_PUBLIC_BASE } from "@/app/components/payment-methods";
-import { dzienWysylki } from "@/features/plisy/Premium";
+import { dzienWysylki, wysylkaZamowienia } from "@/features/plisy/Premium";
 import { dataZCrm, dniProdukcji } from "@/lib/delivery-eta";
 import { trackShopStep } from "@/lib/track-step";
 
@@ -108,8 +108,8 @@ function computeEta(o: ApiOrder): PanelOrder["eta"] {
   if (!slugs.length) return null;
   const start = dataZCrm(o.paid_at) || t;
   const dni = Math.max(...slugs.map(dniProdukcji));
-  const to = dzienWysylki(dzienWysylki(start, dni), 1);
-  let from = dzienWysylki(dzienWysylki(start, Math.max(1, dni - 2)), 1);
+  const to = dzienWysylki(wysylkaZamowienia(start, dni), 1);
+  let from = dzienWysylki(wysylkaZamowienia(start, Math.max(1, dni - 2)), 1);
   if (to < t) return null;
   if (from <= t) from = dzienWysylki(t, 1);
   return { from: dzien(from), to: dzien(to), productionDays: dni };

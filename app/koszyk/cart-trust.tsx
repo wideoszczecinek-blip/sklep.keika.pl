@@ -9,7 +9,7 @@ import type { LinkProduktu } from "@/lib/cart-product-links";
 import { crmGetJson } from "@/lib/crm-get";
 import InstallmentOffer from "@/app/components/installment-offer";
 import { installmentsAvailable, monthlyInstallment, pickFriendlyInstallmentCount } from "@/lib/installments";
-import { PremiumPerks } from "@/features/plisy/Premium";
+import { PremiumPerks, przerwaSwiatecznaAktywna } from "@/features/plisy/Premium";
 import { przewidywanaDostawa, type DeliveryEta } from "@/lib/delivery-eta";
 import { CRM_PUBLIC_BASE } from "@/app/components/payment-methods";
 
@@ -208,6 +208,24 @@ export function CartDostawaBaner({ slugs }: { slugs: string[] }) {
   }, [klucz]);
   if (!daty) return null;
   const data = daty.data;
+  if (przerwaSwiatecznaAktywna()) {
+    // przerwa świąteczna 2026/27 (właściciel 15.12) - zamiast „wyprodukujemy w x dni” uzasadnienie i data po Nowym Roku
+    return (
+      <Reveal>
+        <section className="cart-dostawa-baner" aria-label="Termin dostawy">
+          <div className="cart-dostawa-copy">
+            <p className="cart-dostawa-1">
+              <b>Zamówienia świąteczne.</b> Między świętami a Nowym Rokiem robimy coroczną inwentaryzację, a święta – jak wszyscy – spędzamy z rodzinami.
+            </p>
+            <p className="cart-dostawa-2">
+              Dostarczymy po Nowym Roku, <strong>najpóźniej {daty.dzien}</strong> <span className="cart-dostawa-data">{data}</span>
+            </p>
+            <p className="cart-dostawa-3">Zamawiając teraz, zajmujesz miejsce w kolejce produkcji · po produkcji kurier w 24 h</p>
+          </div>
+        </section>
+      </Reveal>
+    );
+  }
   return (
     <Reveal>
       <section className="cart-dostawa-baner" aria-label="Termin dostawy">

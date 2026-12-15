@@ -8,7 +8,7 @@
 // Teksty uzgodnione z ChatGPT (czat „Audyt plis dachowych”, 22.11). Fakty tylko z landing-content.ts i company-legal.ts.
 import { trackShopStep } from "@/lib/track-step";
 import { COMPANY_LEGAL } from "@/lib/company-legal";
-import { dzienWysylki } from "@/features/plisy/Premium";
+import { PRZERWA_DOPISEK, przerwaSwiatecznaAktywna, wysylkaZamowienia } from "@/features/plisy/Premium";
 import { LejekOcena } from "@/features/plisy/PierwszyEkran";
 import LiveConfiguring from "@/app/components/live-configuring";
 import { DNI_PRODUKCJI } from "@/features/dachowe/lejek-tresci";
@@ -69,7 +69,7 @@ export function PdPierwszyEkran({ onCena, onJakDziala, onOpinie }: { onCena: () 
 /** Kupujesz bez ryzyka - krótko, szczegóły po rozwinięciu (wzór LejekBezpiecznie z /plisy). */
 export function PdBezpiecznie({ onPomiar }: { onPomiar: () => void }) {
   const c = COMPANY_LEGAL;
-  const d = dzienWysylki(new Date(), DNI_PRODUKCJI[PD_PRODUCT_SLUG]);
+  const d = wysylkaZamowienia(new Date(), DNI_PRODUKCJI[PD_PRODUCT_SLUG]);
   const kiedy = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"][d.getDay()];
   const punkty: { id: string; tytul: string; tresc: React.ReactNode }[] = [
     {
@@ -107,7 +107,7 @@ export function PdBezpiecznie({ onPomiar }: { onPomiar: () => void }) {
     {
       id: "wysylka",
       tytul: `Wyślemy najpóźniej ${kiedy}, ${d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" })}`,
-      tresc: `${DNI_PRODUKCJI[PD_PRODUCT_SLUG]} dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Dostawa 0 zł.`,
+      tresc: `${DNI_PRODUKCJI[PD_PRODUCT_SLUG]} dni roboczych produkcji u nas w Polsce, potem kurier w 24 h. Dostawa 0 zł.${przerwaSwiatecznaAktywna() ? ` ${PRZERWA_DOPISEK}` : ""}`,
     },
   ];
   return (
