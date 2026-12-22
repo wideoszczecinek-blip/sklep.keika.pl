@@ -20460,6 +20460,33 @@ html[data-theme="dark"] .cart-pay-tile-count {
   .cart-cod-pending.is-pulsing { animation: none; }
 }
 
+/* Odbiór osobisty potwierdzany kodem SMS (właściciel 22.12.2026),
+   app/koszyk/pickup-sms.tsx - ten sam wygląd co kod przy pobraniu. */
+.cart-pickup-sms .cart-cod-pending-row > .cart-cod-pending-confirm:only-child {
+  flex: 1 1 auto;
+}
+
+.cart-pickup-sms .cart-cod-resend {
+  margin-top: 8px;
+}
+
+.cart-pickup-sms.is-verified {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border: 1px solid rgba(22, 163, 74, 0.45);
+  border-radius: 14px;
+  background: rgba(22, 163, 74, 0.08);
+  color: #166534;
+  font-size: 0.86rem;
+}
+
+.cart-pickup-sms.is-verified strong {
+  font-size: 0.95rem;
+}
+
 /* Strony po zakupie (2026-10-03): treści z CRM (Sklep WWW → Strony) -
    kroki "co dalej", blok kontaktu i oznaczenie strony przykładowej. */
 .order-example-banner {

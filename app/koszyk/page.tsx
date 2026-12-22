@@ -105,6 +105,7 @@ import { przerwaSwiatecznaAktywna } from "@/features/plisy/Premium"; // w przerw
 import CartContact from "./cart-contact";
 import { BankMarquee, BankPicker, CartPromoCarousel, DeliveryLogo } from "./cart-extras";
 import BlikWaitPanel from "./blik-wait";
+import { PICKUP_SMS_IDLE, PickupSmsConfirm, isPickupSmsVerified, phoneDigits, type PickupSmsState } from "./pickup-sms";
 import OrderOffers from "@/app/components/order-offers";
 
 // Checkout is the single highest-value place to know "co ich zniechęca" -
@@ -1028,6 +1029,8 @@ export default function CartPage() {
   // clicked - it's not shown/sent proactively just because that delivery
   // method is selected.
   const [codModalOpen, setCodModalOpen] = useState(false);
+  // Odbiór osobisty potwierdzany kodem SMS (właściciel 22.12.2026) - patrz pickup-sms.tsx.
+  const [pickupSms, setPickupSms] = useState<PickupSmsState>(PICKUP_SMS_IDLE);
   // Kod SMS poszedł, klient go jeszcze nie potwierdził, a okno jest
   // zamknięte - wtedy pole na kod musi stać przy metodzie płatności.
   const codPendingInline =
@@ -1630,6 +1633,7 @@ export default function CartPage() {
   const addressReady =
     !requiresAddress || (cityFieldValid && address1FieldValid && postcodeFieldValid && !address1Focused);
   const paczkomatReady = deliveryMethod !== PACZKOMAT_METHOD.id || selectedPaczkomat !== null;
+  const pickupSmsReady = deliveryMethod !== PICKUP_METHOD.id || isPickupSmsVerified(pickupSms, form.phone);
   const buyerNameValid = buyer.name.trim().length >= 3;
   const buyerEmailValid = /\S+@\S+\.\S+/.test(buyer.email.trim());
   // Blok kupującego jest dobrowolny, ale jak już ktoś go otworzy, to musi
@@ -1642,7 +1646,7 @@ export default function CartPage() {
   // The payment section itself is always rendered (see JSX below) - this
   // just controls whether it's locked/greyed out or interactive.
   const deliveryDataReady =
-    deliveryMethod !== "" && contactReady && addressReady && paczkomatReady && invoiceReady && buyerReady && items.length > 0;
+    deliveryMethod !== "" && contactReady && addressReady && paczkomatReady && pickupSmsReady && invoiceReady && buyerReady && items.length > 0;
   const paymentReady =
     paymentMethod === "online" || paymentMethod === "transfer" || paymentMethod === "p24" || codSms.status === "verified";
   const checkoutReady = deliveryDataReady && paymentReady;
@@ -1998,6 +2002,69 @@ export default function CartPage() {
       trackCheckoutIssue("checkout_error", "cod_sms_send_failed", { message });
     }
   }
+
+  async function sendPickupSms() {
+    const phone = form.phone;
+    setPickupSms({ ...PICKUP_SMS_IDLE, status: "sending" });
+    try {
+      const response = await fetch("https://crm-keika.groovemedia.pl/biuro/api/shop-public/cod_sms_start.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, name: form.firstName, purpose: "pickup" }),
+      });
+      const json = (await response.json()) as CodSmsStartResponse;
+      if (!json.ok || !json.verification_token) {
+        throw new Error(json.error || "Nie udało się wysłać kodu SMS.");
+      }
+      setPickupSms({
+        status: "sent",
+        token: json.verification_token,
+        code: "",
+        error: json.notice || "",
+        phone: phoneDigits(phone),
+        sentAt: json.reused ? 0 : Date.now(),
+      });
+      trackCheckoutIssue(json.reused ? "checkout_pickup_sms_reused" : "checkout_pickup_sms_sent", "pickup");
+    } catch (smsError) {
+      const message = smsError instanceof Error ? smsError.message : "Nie udało się wysłać kodu SMS.";
+      setPickupSms({ ...PICKUP_SMS_IDLE, status: "error", error: message });
+      trackCheckoutIssue("checkout_error", "pickup_sms_send_failed", { message });
+    }
+  }
+
+  async function verifyPickupSms() {
+    setPickupSms((current) => ({ ...current, status: "verifying", error: "" }));
+    try {
+      const response = await fetch("https://crm-keika.groovemedia.pl/biuro/api/shop-public/cod_sms_verify.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ verification_token: pickupSms.token, phone: form.phone, code: pickupSms.code }),
+      });
+      const json = (await response.json()) as CodSmsVerifyResponse;
+      if (!json.ok || !json.verified) {
+        throw new Error(json.error || "Niepoprawny kod SMS.");
+      }
+      setPickupSms((current) => ({ ...current, status: "verified", error: "" }));
+      trackCheckoutIssue("checkout_pickup_verified", "pickup");
+    } catch (smsError) {
+      const message = smsError instanceof Error ? smsError.message : "Niepoprawny kod SMS.";
+      setPickupSms((current) => ({ ...current, status: "sent", error: message }));
+      trackCheckoutIssue("checkout_error", "pickup_sms_verify_failed", { message });
+    }
+  }
+
+  const pickupSmsBlock =
+    deliveryMethod === PICKUP_METHOD.id ? (
+      <PickupSmsConfirm
+        state={pickupSms}
+        phone={form.phone}
+        phoneValid={isValidPhone(form.phone)}
+        disabled={paymentConfirmed || orderState !== null}
+        onSend={() => void sendPickupSms()}
+        onCode={(code) => setPickupSms((current) => ({ ...current, code, error: "" }))}
+        onVerify={() => void verifyPickupSms()}
+      />
+    ) : null;
 
   async function verifyCodSms() {
     setCodSms((current) => ({ ...current, status: "verifying", error: "" }));
@@ -2612,6 +2679,7 @@ export default function CartPage() {
                     : "",
           tracking,
           ...(pm === "cod" ? { cod_sms_verification_token: codSms.token } : {}),
+          ...(dm === PICKUP_METHOD.id ? { pickup_sms_verification_token: pickupSms.token } : {}),
           ...(pm === "online" ? { stripe_method: opts?.stripeMethod || stripeMethod } : {}),
           ...(pm === "p24" && opts?.p24MethodId ? { p24_method_id: opts.p24MethodId } : {}),
           ...(pm === "p24" ? { p24_regulation_accepted: ta } : {}),
@@ -2812,6 +2880,7 @@ export default function CartPage() {
     stripeMethod,
     termsAccepted,
     codSms.token,
+    pickupSms.token,
     orderSurcharge,
     shippingFee,
     appliedDiscount,
@@ -3350,6 +3419,7 @@ export default function CartPage() {
     if (!cityFieldValid) checkoutProblems.push({ key: "city", chip: "miasto", message: "Podaj miasto." });
   }
   if (!paczkomatReady) checkoutProblems.push({ key: "paczkomat", chip: "paczkomat", message: "Wybierz paczkomat." });
+  if (!pickupSmsReady) checkoutProblems.push({ key: "pickupSms", chip: "kod SMS odbioru", message: "Potwierdź odbiór osobisty kodem SMS." });
   if (buyerDifferent) {
     if (!buyerNameValid) checkoutProblems.push({ key: "buyerName", chip: "kupujący", message: "Podaj imię i nazwisko albo nazwę firmy." });
     if (!buyerEmailValid) checkoutProblems.push({ key: "buyerEmail", chip: "e-mail kupującego", message: "Podaj poprawny adres e-mail." });
@@ -3620,6 +3690,7 @@ export default function CartPage() {
     payableTotal,
     totalSavings,
     isPickup: deliveryMethod === PICKUP_METHOD.id,
+    pickupSmsBlock,
     amountToFreeShipping,
     discountOpen,
     setDiscountOpen,
@@ -4534,6 +4605,7 @@ export default function CartPage() {
                                     ) : null}
                                   </div>
                                 </fieldset>
+                                {isPickup ? pickupSmsBlock : null}
                               </div>
                             ) : null}
                           </div>

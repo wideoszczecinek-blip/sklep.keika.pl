@@ -90,6 +90,8 @@ export type CartV2Props = {
   payableTotal: number;
   totalSavings: number;
   isPickup: boolean;
+  /** Potwierdzenie odbioru osobistego kodem SMS (właściciel 22.12.2026), null poza odbiorem. */
+  pickupSmsBlock: ReactNode;
   amountToFreeShipping: number;
   // kod rabatowy
   discountOpen: boolean;
@@ -917,6 +919,7 @@ export default function CartV2(props: CartV2Props) {
           </>
         ) : null}
       </fieldset>
+      {p.isPickup ? p.pickupSmsBlock : null}
 
       <div className="cv2-extras">
         {p.noteOpen || p.form.note.trim() !== "" ? (
